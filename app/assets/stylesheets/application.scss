@@ -1,40 +1,29 @@
 @import "bootstrap";
 
 @import "config/colors";
-@import "config/fonts";
 @import "components/index";
+
+// Só telas com visual próprio têm SCSS de página.
+// O resto usa os componentes (page, surface, match-row, botões).
 @import "pages/index";
-@import "devise/sessions/new";
-@import "devise/registrations/new";
-@import "devise/passwords/new";
 @import "teams/show";
-@import "teams/index";
-@import "teams/new";
-@import "teams/edit";
-@import "matches/new";
-@import "matches/show";
-@import "matches/index";
 @import "markets/index";
-@import "players/index";
-@import "players/show";
-@import "championships/show";
+@import "matches/show";
 @import "championships/round";
 
 body {
-  background-color: #10693f;
-  margin-top: 60px;
+  background-color: $brand-darker;
+  padding-top: 70px; // altura da navbar fixa
 }
 
+// SweetAlert (alertas e confirmações)
 .swal-container .swal-popup {
   display: flex !important;
   flex-direction: column;
   align-items: center;
 }
 
-.swal-title {
-  text-align: center;
-}
-
+.swal-title,
 .swal-text {
   text-align: center;
 }

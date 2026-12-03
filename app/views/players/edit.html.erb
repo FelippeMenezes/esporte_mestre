@@ -1,20 +1,18 @@
-<div class="container mt-4">
-  <h1>Editar Jogador</h1>
+<div class="page">
+  <div class="page-container page-container--narrow container">
+    <%= page_header "Editar Jogador" %>
 
-  <%= simple_form_for @player do |f| %>
-    <div class="card">
-      <div class="card-body">
-        <%= f.input :name, label: "Nome do Jogador" %>
-        <%= f.input :position, label: "Posição", 
-                    collection: [['Goleiro', 'G'], ['Defensor', 'D'], ['Meio-campo', 'M'], ['Atacante', 'A']] %>
-        <%= f.input :level, label: "Nível", 
-                    collection: (1..10).to_a %>
-        
-        <div class="d-flex justify-content-between">
-          <%= f.submit "Atualizar Jogador", class: "btn btn-success" %>
-          <%= link_to "Cancelar", @player, class: "btn btn-secondary" %>
+    <%= simple_form_for @player do |f| %>
+      <div class="surface">
+        <%= f.input :name, label: "Nome do jogador" %>
+        <%= f.input :position, label: "Posição", collection: Player::POSITION_NAMES.invert %>
+        <%= f.input :level, label: "Nível", collection: (1..10).to_a %>
+
+        <div class="form-actions">
+          <%= link_to "Cancelar", @player, class: "btn btn-outline-light" %>
+          <%= f.submit "Salvar", class: "btn btn-light" %>
         </div>
       </div>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 </div>

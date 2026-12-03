@@ -1,51 +1,18 @@
-<div class= "matches-index mt-2">
-  <div class="container matches-index-container">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-      <h1>Suas Partidas</h1>
-      <%= link_to "Voltar", @team, class: "match-back-btn btn btn-outline-light" %>
-    </div>
+<div class="page">
+  <div class="page-container container">
+    <%= page_header "Suas Partidas", back_path: @team do %>
+      <%= link_to "Nova Partida", new_team_match_path(@team), class: "btn btn-light" %>
+    <% end %>
 
     <% if @matches.any? %>
-      <div class="matches-list d-flex flex-column align-items-center">
+      <div class="match-list">
         <% @matches.each do |match| %>
-          <% if match.match_date %>
-            <div class="last-matches-row">
-              <div class="match-details">
-                <small class="match-date bg-white text-success rounded fw-bold"><%= match.match_date.strftime("%d/%m/%Y %H:%M") %></small>
-                <div class="last-results">
-                  <div class="team-home">
-                    <% if match.home_team == @team %>
-                      <span class="badge bg-success mb-1" style="font-size: 0.6em;">Seu time</span><br>
-                    <% end %>
-                    <%= match.home_team.name %>
-                  </div>
-                  <div class="goals"><strong><%= match.home_goals %></strong></div>
-                  <div class="result-badge">
-                    <% result = match.result_for_team(@team) %>
-                    <span class="badge bg-<%= result == 'V' ? 'success' : result == 'E' ? 'warning' : 'danger' %>">
-                      <%= result %>
-                    </span>
-                  </div>
-                  <div class="goals"><strong><%= match.away_goals %></strong></div>
-                  <div class="team-away">
-                    <% if match.away_team == @team %>
-                      <span class="badge bg-success mb-1" style="font-size: 0.6em;">Seu time</span><br>
-                    <% end %>
-                    <%= match.away_team.name %>
-                  </div>
-                </div>
-              </div>
-            </div>
-          <% end %>
+          <% next unless match.match_date %>
+          <%= render "shared/match_line", match: match, team: @team %>
         <% end %>
       </div>
     <% else %>
       <div data-controller="no-matches" data-no-matches-new-match-path="<%= new_team_match_path(@team) %>"></div>
     <% end %>
-
-    <div class="d-flex justify-content-between align-items-center t-4">
-      <%= link_to "Voltar", @team, class: "match-back-btn btn btn-outline-light" %>
-      <%= link_to "Nova Partida", new_team_match_path(@team), class: "new-match-btn-matches btn btn-outline-light m-1" %>
-    </div>
   </div>
 </div>

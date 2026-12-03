@@ -1,0 +1,144 @@
+// Estrutura comum de todas as telas:
+//
+// <div class="page">
+//   <div class="page-container container">
+//     <%= page_header "Título", back_path: ... %>
+//     <div class="surface"> ... </div>
+//   </div>
+// </div>
+
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 0 0.5rem 0.5rem;
+}
+
+.page-container {
+  background-color: $brand;
+  color: $on-brand;
+  border-radius: $radius;
+  padding: 1rem;
+}
+
+// Formulários e telas de detalhe ficam estreitos e centralizados.
+.page-container--narrow {
+  max-width: 540px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: 2rem;
+    text-shadow: $text-shadow;
+    overflow-wrap: anywhere;
+  }
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.section-title {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.5rem;
+  text-shadow: $text-shadow;
+}
+
+// Cartão dentro da página. Substitui os antigos "*-card-body".
+.surface {
+  background-color: $brand-light;
+  color: $on-brand;
+  border: none;
+  border-radius: $radius;
+  padding: 1rem;
+
+  .card-header {
+    background: transparent;
+    color: $on-brand;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0 0 0.5rem;
+    margin-bottom: 0.75rem;
+
+    h5,
+    h6 {
+      margin: 0;
+    }
+  }
+
+  .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #{$on-brand};
+    margin-bottom: 0;
+    vertical-align: middle;
+  }
+}
+
+// Linha de botões no fim de formulários: secundário à esquerda, principal à direita.
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+
+  p {
+    margin-bottom: 1rem;
+  }
+}
+
+// Links de texto sobre o verde (nomes de jogadores, links do Devise).
+.link-on-brand {
+  color: $on-brand;
+  font-weight: bold;
+  text-decoration: none;
+
+  &:hover {
+    color: $accent;
+  }
+}
+
+// Badge verde some sobre o fundo verde: vira branco com texto verde.
+// Exceção: o badge de nível, em que a cor da faixa é a informação.
+.page-container .badge.bg-success:not(.level-badge) {
+  background-color: $on-brand !important;
+  color: $brand;
+}
+
+// Nível do jogador (PlayersHelper#level_badge). A borda clara separa
+// o badge verde (nível 6 a 9) do fundo verde do cartão.
+.level-badge {
+  min-width: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+
+  &.bg-success {
+    background-color: $level-good !important;
+    color: $brand-darker;
+  }
+}
+
+// Formulários do simple_form sobre o verde.
+.page-container {
+  .form-label,
+  .form-check-label,
+  .form-text {
+    color: $on-brand;
+  }
+
+  .form-text {
+    opacity: 0.85;
+  }
+}

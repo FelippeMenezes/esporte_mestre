@@ -1,140 +1,9 @@
 .team-show {
-    display: flex;
-    justify-content: center;
-
-    h1 {
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-    margin-left: 10px;
-    }
-
-    h3 {
-      margin-left: 10px;
-    }
-
-  .team-show-container {
-    background-color: #198754;
-    color: white;
-    border-radius: 5px;
-    padding-top: 15px;
-    padding-left: 0;
-    padding-right: 0;
-    margin-left: 10px;
-    margin-right: 10px;
-    margin-bottom: 10px;
-
-    .badge {
-      min-width: 30px;
-    }
-  }
-
-  .team-show-card-body {
-    background-color: #1d975e;
-    color: white;
-    border-radius: 5px;
-  }
-
-  .players-team-card {
-    background-color: #198754;
-
-    .last-matches-row {
-      background-color: #1d975e;
-      color: white;
-      margin-bottom: 10px;
-      padding: 10px;
-      border-radius: 5px;
-
-      .match-date {
-        text-align: center;
-        display: block;
-        margin-bottom: 5px;
-        font-size: 0.875rem;
-      }
-
-      .last-results {
-        display: grid;
-        grid-template-columns: 1fr auto auto auto 1fr;
-        align-items: center;
-        justify-items: center;
-      }
-
-      .team-home {
-        justify-self: start;
-        word-wrap: break-word;
-        hyphens: auto;
-        max-width: 150px;
-        text-align: left;
-      }
-
-      .team-away {
-        justify-self: end;
-        word-wrap: break-word;
-        hyphens: auto;
-        max-width: 150px;
-        text-align: right;
-      }
-
-      .goals {
-        font-weight: bold;
-        min-width: 20px;
-        text-align: center;
-      }
-
-      .result-badge {
-        text-align: center;
-      }
-    }
-
-    @media (max-width: 576px) {
-      .last-results {
-        grid-template-columns: 1fr auto auto auto 1fr;
-        gap: 5px;
-      }
-
-      .team-home,
-      .team-away {
-        max-width: none;
-      }
-    }
-  }
-
-  td {
-    background-color: #1d975e;
-    color: white;
-    text-shadow: none;
-  }
-
-  .card-header {
-    background-color: #198754;
-    color: white;
-    border: none;
-
-  }
-
-  .team-card {
-    height: auto;
-    border: none;
-  }
-
-  .actions-card {
-    height: auto;
-    border: none;
-  }
-
-  .matches-card {
-    height: auto;
-    border: none;
-  }
-
-  .stats-card {
-    height: auto;
-    border: none;
-  }
-
   .budget-display {
-    background: linear-gradient(45deg, #198754, #1d975e);
-    color: white;
+    background: linear-gradient(45deg, $brand, $brand-light);
+    border-radius: $radius;
     padding: 1rem;
-    border-radius: 0.5rem;
+    margin-bottom: 1rem;
     text-align: center;
 
     .amount {
@@ -143,20 +12,24 @@
     }
   }
 
-  .text-player-show {
-    color: white;
-    text-shadow: none;
-    font-weight: bold;
+  .position-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 
-    &:hover {
-      color: #ffc107;
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
     }
   }
 
-  .player-position-g,
-  .player-position-d,
-  .player-position-m,
-  .player-position-a {
-    border: none;
+  .stats-table td:last-child {
+    text-align: right;
+  }
+
+  .badge {
+    min-width: 30px;
   }
 }

@@ -1,29 +1,14 @@
 .round-show {
-  // Container principal com fundo verde, similar ao show da partida
-  .container {
-    background-color: #198754;
-    color: white;
-    border-radius: 5px;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-
-    .round-container{
-      background-color: #1d975e;
-      border-radius: 10px;
-    }
+  .round-container {
+    background-color: $brand-light;
+    border-radius: $radius;
   }
 
 .btn-light {
   &:hover {
-    color: #1d975e;
+    color: $brand-light;
   }
 }
-
-  h1 {
-    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-    color: white;
-    margin-bottom: 0;
-  }
 
   // Card do relógio global
   .card.bg-dark {
@@ -33,7 +18,7 @@
     #global-game-clock {
       font-family: 'Courier New', Courier, monospace;
       font-weight: bold;
-      color: #ffc107;
+      color: $accent;
       text-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
     }
   }
@@ -43,8 +28,8 @@
     background-color: transparent;
 
     .match-card-body {
-      background-color: #198754;
-      color: white;
+      background-color: $brand;
+      color: $on-brand;
       border-radius: 8px;
       padding-top: 5px;
 
@@ -58,19 +43,19 @@
       }
 
       .badge {
-        color:#198754;
+        color:$brand;
       }
 
       // Placar central
       .bg-success {
-        background-color: #198754 !important;
+        background-color: $brand !important;
       }
 
       .bg-light {
-        background-color: #198754 !important;
+        background-color: $brand !important;
 
         .score-flash {
-          color: #ffc107 !important;
+          color: $accent !important;
           transition: color 0.2s ease-in-out;
         }
       }
@@ -84,7 +69,7 @@
 
     #goal-notifications {
       .goal-alert {
-        color: #ffc107;
+        color: $accent;
         font-weight: bold;
         animation: fadeIn 0.5s ease-in-out;
         margin-bottom: 8px;
@@ -104,9 +89,6 @@
 // Ajustes responsivos
 @media (max-width: 768px) {
   .round-show {
-    padding: 0px;
-    .container {
-      padding: 0px;
-    }
+    padding: 0;
   }
 }

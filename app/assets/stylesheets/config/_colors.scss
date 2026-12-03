@@ -1,5 +1,13 @@
-$gray: #F4F4F4;
-$blue: #469AE0;
-$green: #32B796;
-$red: #FD1015;
-$orange: #E67E22;
+// Paleta do Esporte Mestre: única fonte das cores do app.
+// Nenhuma view ou SCSS de página deve escrever um hexadecimal direto.
+
+$brand-darker: #10693f; // fundo da página
+$brand:        #198754; // superfícies principais (containers de página, navbar)
+$brand-light:  #1d975e; // cartões dentro das superfícies
+$brand-muted:  #4b6458; // itens encerrados (rodadas finalizadas)
+$accent:       #ffc107; // destaque (hover de links, relógio, gols)
+$on-brand:     #fff;    // texto sobre o verde
+$level-good:   #b7f0c8; // badge de nível 6 a 9 (o verde do Bootstrap é igual ao $brand e sumiria)
+
+$radius:      0.5rem;
+$text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
