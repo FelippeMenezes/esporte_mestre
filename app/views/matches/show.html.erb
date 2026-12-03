@@ -1,23 +1,18 @@
-<div class="match-show">
-  <div class="match-show-container container mt-1">
-    <div class="match-show-flex d-flex justify-content-between align-items-center">
-      <h1> Partida </h1>
-      <%# class="match-date"><%= @match.match_date.strftime("%d/%m/%Y %H:%M") %>
-    </div>
+<div class="page match-show">
+  <div class="page-container container match-show-container">
+    <% user_team = @match.home_team.user ? @match.home_team : @match.away_team %>
+    <%= page_header "Partida", back_path: team_matches_path(user_team) %>
 
     <div class="match-show-card card d-flex justify-content-between align-items-center mb-1">
       <div class="match-show-card-body card-body" data-goal-events="<%= @goal_events.to_json %>">
         <div class="match-row row text-center">
           <div class="col-md-4 col-12">
-            <%# Verifica se o time da casa pertence ao usuário %>
             <% if @match.home_team.user %>
-              <p>Time da Casa <span class="badge bg-success">Seu time</span></p>
+              <p>Time da Casa <%= your_team_badge %></p>
             <% else %>
               <p>Time da Casa </p>
             <% end %>
-            <div class="teste">
-              <h3><%= @match.home_team.name %></h3>
-            </div>
+            <h3><%= @match.home_team.name %></h3>
           </div>
           <div class="match-result col-md-4 col-12">
             <h2 class="mx-1" id="home-score">0</h2>
@@ -27,15 +22,12 @@
             <h2 class="mx-1" id="away-score">0</h2>
           </div>
           <div class="col-md-4 col-12">
-            <%# Verifica se o time visitante pertence ao usuário %>
             <% if @match.away_team.user %>
-              <p>Visitante <span class="badge bg-success">Seu time</span></p>
+              <p>Visitante <%= your_team_badge %></p>
             <% else %>
               <p>Visitante </p>
             <% end %>
-            <div class="teste">
-              <h3><%= @match.away_team.name %></h3>
-            </div>
+            <h3><%= @match.away_team.name %></h3>
           </div>
         </div>
 
@@ -194,7 +186,7 @@
       this.finalResultElement.prepend(endMessage);
 
       endMessage.addEventListener('click', () => {
-        window.location.href = "<%= team_matches_path(@match.home_team.user ? @match.home_team : @match.away_team) %>";
+        window.location.href = "<%= team_matches_path(user_team) %>";
       });
     }
   }

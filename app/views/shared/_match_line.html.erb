@@ -1,0 +1,31 @@
+<%# Placar de uma partida em linha.
+    Locais: match (obrigatório), team (time do usuário, para o resultado V/E/D),
+    show_date (padrão true), finished (deixa a linha apagada, padrão false). %>
+<% team ||= nil %>
+<% show_date = local_assigns.fetch(:show_date, true) %>
+<% finished = local_assigns.fetch(:finished, false) %>
+
+<div class="match-line <%= 'match-line--finished' if finished %>">
+  <% if show_date && match.match_date %>
+    <small class="match-line-date"><%= match.match_date.strftime("%d/%m/%Y %H:%M") %></small>
+  <% end %>
+  <div class="match-line-score">
+    <div class="match-line-team match-line-team--home">
+      <% if match.home_team.user %><%= your_team_badge %><br><% end %>
+      <%= match.home_team.name %>
+    </div>
+    <div class="match-line-goals"><%= match.home_goals %></div>
+    <div>
+      <% if team && match.finished? %>
+        <%= result_badge(match.result_for_team(team)) %>
+      <% else %>
+        <span class="badge bg-light text-success">X</span>
+      <% end %>
+    </div>
+    <div class="match-line-goals"><%= match.away_goals %></div>
+    <div class="match-line-team match-line-team--away">
+      <% if match.away_team.user %><%= your_team_badge %><br><% end %>
+      <%= match.away_team.name %>
+    </div>
+  </div>
+</div>

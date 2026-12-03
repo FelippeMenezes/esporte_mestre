@@ -1,13 +1,50 @@
-.btn-myproject {
-  color: white;
-  padding: 8px 24px;
-  border-radius: 4px;
-  background: $red;
-  transition: background 0.3s ease;
-  border: 1px solid $red;
+// Hierarquia de botões (sobre fundo verde):
+// - Ação principal:   .btn.btn-light          (branco sólido, texto verde)
+// - Ação secundária:  .btn.btn-outline-light  (Voltar, Cancelar, navegação)
+// - Ação destrutiva:  .btn.btn-danger         (excluir)
+// - Botão só com ícone: .btn-icon, sempre com aria-label.
+
+.btn-light {
+  color: $brand;
+  font-weight: 600;
+
+  &:hover,
+  &:focus {
+    color: $brand-darker;
+  }
 }
 
-.btn-myproject:hover {
-  background: darken($red, 10%);
-  color: white;
+.btn-outline-light {
+  &:hover,
+  &:focus {
+    color: $brand;
+  }
+}
+
+// Botões de menu (tela do time): ícone à esquerda, texto alinhado.
+.btn-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  text-align: left;
+
+  i {
+    width: 1.25rem;
+    text-align: center;
+  }
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  color: $on-brand;
+  line-height: 1;
+
+  &:hover,
+  &:focus {
+    color: $accent;
+  }
 }

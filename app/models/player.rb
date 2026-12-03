@@ -20,7 +20,20 @@ class Player < ApplicationRecord
     'A' => 3
   }.freeze
 
+  # Faixas de nível: fonte única para o badge colorido (PlayersHelper#level_badge)
+  # e para o filtro de nível do mercado. A cor é uma cor do Bootstrap.
+  LEVEL_TIERS = {
+    1..2  => 'danger',
+    3..5  => 'warning',
+    6..9  => 'success',
+    10..10 => 'info'
+  }.freeze
+
   belongs_to :team
+
+  def self.level_tier_color(level)
+    LEVEL_TIERS.find { |range, _color| range.cover?(level) }&.last || 'secondary'
+  end
 
   validates :name, presence: true, length: { minimum: 3, maximum: 30 }
   validates :position, presence: true, inclusion: { in: POSITION_NAMES.keys }

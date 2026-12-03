@@ -1,0 +1,9 @@
+<div class="page-header">
+  <h1><%= title %></h1>
+  <% if actions.present? || back_path %>
+    <div class="page-actions">
+      <%= actions %>
+      <%= link_to "Voltar", back_path, class: "btn btn-outline-light" if back_path %>
+    </div>
+  <% end %>
+</div>

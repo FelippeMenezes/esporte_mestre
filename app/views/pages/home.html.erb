@@ -1,58 +1,42 @@
-<div class="home">
-    <div class="home-container container">
-        <h1></i> Bem-vindo ao Esporte Mestre </h1>
-        <p>O melhor gerenciador de esportes, times e jogadores!</p>
+<div class="page home">
+  <div class="container">
+    <section class="home-hero">
+      <h1>Bem-vindo ao Esporte Mestre</h1>
+      <p>O melhor gerenciador de esportes, times e jogadores!</p>
 
+      <div class="home-actions">
         <% if user_signed_in? %>
-            <div class="actions">
-                <div class="action-btn">
-                    <%= link_to "Ver Seus Times", teams_path, class: "home-btn btn btn-light" %>
-                </div>
-                <div class="action-btn">
-                    <%= link_to "Criar Novo Time", new_team_path, class: "home-btn btn btn-light" %>
-                </div>
-            </div>
+          <%= link_to "Ver Seus Times", teams_path, class: "btn btn-outline-light btn-lg" %>
+          <%= link_to "Criar Novo Time", new_team_path, class: "btn btn-light btn-lg" %>
         <% else %>
-            <div class="actions">
-                <div class="action-btn">
-                    <%= link_to "Sign Up", new_user_registration_path, class: "home-btn btn btn-light" %>
-                </div>
-                <div class="action-btn">
-                    <%= link_to "Log In", new_user_session_path, class: "home-btn btn btn-light" %>
-                </div>
-            </div>
+          <%= link_to "Entrar", new_user_session_path, class: "btn btn-outline-light btn-lg" %>
+          <%= link_to "Criar conta", new_user_registration_path, class: "btn btn-light btn-lg" %>
         <% end %>
-    </div>
-</div>
+      </div>
+    </section>
 
-<div class="features-row">
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <i class="fas fa-users fa-3x"></i>
-                    <h5 class="card-title">Gerencie Times</h5>
-                    <p class="card-text">Crie e gerencie times.</p>
-                </div>
-            </div>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="surface feature">
+          <i class="fas fa-users fa-3x" aria-hidden="true"></i>
+          <h5>Gerencie Times</h5>
+          <p class="mb-0">Crie e gerencie times.</p>
         </div>
-        <div class="col-md-4 mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <i class="fas fa-trophy fa-3x"></i>
-                    <h5 class="card-title">Partidas Épicas</h5>
-                    <p class="card-text">Jogue partidas emocionantes com jogadores exclusivos.</p>
-                </div>
-            </div>
+      </div>
+      <div class="col-md-4">
+        <div class="surface feature">
+          <i class="fas fa-trophy fa-3x" aria-hidden="true"></i>
+          <h5>Partidas Épicas</h5>
+          <p class="mb-0">Jogue partidas emocionantes com jogadores exclusivos.</p>
         </div>
-        <div class="col-md-4 mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <i class="fas fa-exchange-alt fa-3x"></i>
-                    <h5 class="card-title">Mercado de Transferências</h5>
-                    <p class="card-text">Compre e venda jogadores no mercado dinâmico de transferências.</p>
-                </div>
-            </div>
+      </div>
+      <div class="col-md-4">
+        <div class="surface feature">
+          <i class="fas fa-exchange-alt fa-3x" aria-hidden="true"></i>
+          <h5>Mercado de Transferências</h5>
+          <p class="mb-0">Compre e venda jogadores no mercado dinâmico de transferências.</p>
         </div>
+      </div>
     </div>
+  </div>
 </div>

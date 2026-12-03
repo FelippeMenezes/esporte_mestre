@@ -1,31 +1,36 @@
 .navbar-myproject {
-  justify-content: space-between;
-  background-color: #198754;
-  border-radius: 5px;
+  background-color: $brand;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1030;
-}
 
-.navbar-myproject .navbar-collapse {
-  flex-grow: 0;
-}
+  .navbar-collapse {
+    flex-grow: 0;
+  }
 
-.navbar-myproject .navbar-brand img {
-  width: 40px;
-  height: 30px;
-}
+  .navbar-brand img {
+    width: 40px;
+    height: 30px;
+    border-radius: 5px;
+  }
 
-.nav-link {
-  color: white;
-}
-
-img {
-  border-radius: 5px;
-
-  &:hover {
+  .navbar-brand img:hover,
+  .avatar:hover {
     opacity: 0.8;
+  }
+
+  .nav-link {
+    color: $on-brand;
+
+    &:hover {
+      color: $accent;
+    }
+  }
+
+  .avatar {
+    cursor: pointer;
+    border-radius: 5px;
   }
 }

@@ -1,35 +1,46 @@
-<h2>Edit <%= resource_name.to_s.humanize %></h2>
+<div class="page">
+  <div class="page-container page-container--narrow container">
+    <%= page_header "Minha conta", back_path: teams_path %>
 
-<%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= f.error_notification %>
+    <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+      <div class="surface mb-3">
+        <%= f.error_notification %>
 
-  <div class="form-inputs">
-    <%= f.input :email, required: true, autofocus: true %>
+        <%= f.input :email, label: "E-mail", required: true, autofocus: true %>
 
-    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-      <p>Currently waiting confirmation for: <%= resource.unconfirmed_email %></p>
+        <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+          <p>Aguardando confirmação de: <%= resource.unconfirmed_email %></p>
+        <% end %>
+
+        <%= f.input :password,
+                    label: "Nova senha",
+                    hint: "Deixe em branco se não quiser trocar",
+                    required: false,
+                    input_html: { autocomplete: "new-password" } %>
+        <%= f.input :password_confirmation,
+                    label: "Confirme a nova senha",
+                    required: false,
+                    input_html: { autocomplete: "new-password" } %>
+        <%= f.input :current_password,
+                    label: "Senha atual",
+                    hint: "Precisamos da sua senha atual para confirmar as mudanças",
+                    required: true,
+                    input_html: { autocomplete: "current-password" } %>
+
+        <div class="form-actions justify-content-end">
+          <%= f.button :submit, "Salvar", class: "btn-light" %>
+        </div>
+      </div>
     <% end %>
 
-    <%= f.input :password,
-                hint: "leave it blank if you don't want to change it",
-                required: false,
-                input_html: { autocomplete: "new-password" } %>
-    <%= f.input :password_confirmation,
-                required: false,
-                input_html: { autocomplete: "new-password" } %>
-    <%= f.input :current_password,
-                hint: "we need your current password to confirm your changes",
-                required: true,
-                input_html: { autocomplete: "current-password" } %>
+    <div class="surface">
+      <h5>Excluir conta</h5>
+      <p>Seus times e jogadores serão apagados. Essa ação não pode ser desfeita.</p>
+      <%= button_to "Excluir minha conta", registration_path(resource_name),
+            method: :delete,
+            class: "btn btn-danger",
+            form: { data: { controller: "delete-confirmation" } },
+            data: { action: "click->delete-confirmation#confirm" } %>
+    </div>
   </div>
-
-  <div class="form-actions">
-    <%= f.button :submit, "Update" %>
-  </div>
-<% end %>
-
-<h3>Cancel my account</h3>
-
-<div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-<%= link_to "Back", :back %>
+</div>

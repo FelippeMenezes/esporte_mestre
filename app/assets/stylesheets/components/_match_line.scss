@@ -1,0 +1,68 @@
+// Placar de uma partida em linha (shared/_match_line).
+// Usado na tela do time, em "Suas Partidas" e no campeonato.
+
+.match-line {
+  background-color: $brand-light;
+
+  // Dentro de um cartão (.surface, que já é verde-claro), volta ao verde principal.
+  .surface & {
+    background-color: $brand;
+  }
+
+  color: $on-brand;
+  border-radius: $radius;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  width: 100%;
+
+  &--finished {
+    background-color: $brand-muted;
+  }
+
+  .match-line-date {
+    display: block;
+    text-align: center;
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  .match-line-score {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto 1fr;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+
+  .match-line-team {
+    overflow-wrap: anywhere;
+
+    &--home {
+      text-align: left;
+    }
+
+    &--away {
+      text-align: right;
+    }
+  }
+
+  .match-line-goals {
+    font-weight: bold;
+    min-width: 1.25rem;
+    text-align: center;
+  }
+}
+
+.match-list {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.badge-your-team {
+  display: inline-block;
+  background-color: $on-brand;
+  color: $brand;
+  font-size: 0.65rem;
+  margin-bottom: 0.15rem;
+}
